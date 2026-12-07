@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>djavalibraries</groupId>
+    <artifactId>demail</artifactId>
+	<version>2.2.5</version>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<maven.compiler.encoding>UTF-8</maven.compiler.encoding>
+    <!-- Stops surefire from putting the test classpath in a manifest JAR: its absolute Class-Path entries make the
+         JDK 21 launcher warn and surefire write a dumpstream note (DLibs-0034). -->
+    <surefire.useManifestOnlyJar>false</surefire.useManifestOnlyJar>
+    </properties>
+
+    <dependencies>
+
+        <!-- https://mvnrepository.com/artifact/com.sun.mail/jakarta.mail -->
+        <!-- DLibs-0036: the only mail provider. DLibs-0038 moved it to the jakarta.mail packages (2.0.x). -->
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>jakarta.mail</artifactId>
+            <version>2.0.2</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/com.sun.activation/jakarta.activation -->
+        <!-- DLibs-0036: used directly by the sources and needed by jakarta.mail at runtime. -->
+        <dependency>
+            <groupId>com.sun.activation</groupId>
+            <artifactId>jakarta.activation</artifactId>
+            <version>2.0.1</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.22.0</version>
+        </dependency>
+
+        <!-- Beginning of DJavaLibraries -->
+
+        <dependency>
+            <groupId>djavalibraries</groupId>
+			<artifactId>dutil</artifactId>
+			<version>2.5.1</version>
+        </dependency>
+
+        <dependency>
+            <groupId>djavalibraries</groupId>
+			<artifactId>dlog</artifactId>
+            <version>2.4.1</version>
+        </dependency>
+
+        <!-- End of DJavaLibraries -->
+
+        <!-- https://mvnrepository.com/artifact/org.testng/testng -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.12.0</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+	
+	<distributionManagement>
+		
+		<repository>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/davide-vecchi/DEmail</url>
+		</repository>
+		
+	</distributionManagement>
+	
+</project>
